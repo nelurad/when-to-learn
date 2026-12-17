@@ -1,0 +1,12 @@
+\section{Problem setup}
+\label{sec:setup}
+
+A learner receives a stream $(x_t, y_t)_{t=1}^{T}$ whose distribution may change. At each step it chooses how many updates to take, $n_t \in \{0, 1, \dots\}$, subject to a total budget $\sum_t n_t \le B = \rho T$. What each update contains, such as a minibatch of recent and replayed samples, is fixed by a content rule. The schedule $n = (n_t)$ is the only thing we optimize. We measure performance by cumulative excess loss, $J(n) = \sum_t d_t$, where $d_t$ is the learner's excess loss on the current data at time $t$. $J$ is the loss counterpart of online accuracy, the accuracy of predictions on each incoming sample, which rewards adapting quickly after a change; it does not count forgetting of earlier data.
+
+\paragraph{A contraction model of progress.}
+Each update shrinks the excess loss by a factor $a = 1-\gamma$. This is an idealization: gradient descent on a strongly convex quadratic contracts the error by at least a fixed factor per step, and stochastic updates add a noise floor that we ignore. Between updates the excess loss grows with drift $q \ge 0$, and at a change it jumps by $D \ge 0$:
+\begin{equation}
+d_{t+1} = a^{n_t} d_t + q + D\,\mathbb{1}[t+1 \in \mathcal{T}],
+\label{eq:dyn}
+\end{equation}
+where $\mathcal{T}$ is the set of change points. What an update contains acts on $\gamma$; timing acts on $n$. We study one period of $P$ steps between changes with $b$ updates to spend, and fold any excess loss carried over from the previous period into the jump $D$.

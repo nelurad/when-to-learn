@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lineno}
+\linenumbers
+\setlength{\parskip}{3pt}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\topfraction}{0.95}
+
+% Every number in the results comes from the macro files below, written from the saved runs by the released code.
+\input{results_macros}
+\input{results_news}
+\input{results_overnight}
+\input{results_lag}
+
+\title{When to learn: the timing of updates trades adaptation against retention under a fixed budget}
+\author{Nelu D. Radpour\\[2pt]
+\small Department of Psychology, Florida State University, Tallahassee, FL, USA\\
+\small ORCID 0009-0009-0760-9955\\
+\small Corresponding author: radpour@psy.fsu.edu}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sec_abstract}
+
+\noindent\textbf{Keywords:} continual learning, plasticity, learning rate, change detection, resource rationality, spacing effect
+
+\input{sec_intro}
+\input{sec_related}
+\input{sec_setup}
+\input{sec_theory}
+\input{sec_method}
+\input{sec_experiments}
+\input{sec_discussion}
+
+\section*{Funding}
+This research received no specific grant from any funding agency in the public, commercial or not-for-profit sectors.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\section*{Ethics}
+This study used only publicly available datasets and involved no human participants or animals.
+
+\section*{Use of AI}
+\input{sec_ai_statement}
+
+\section*{Data, code and materials}
+All code, the saved result of every run, and the scripts that generate every number, table and figure in this article are available at [Author: repository URL and Zenodo DOI, to be added before submission]. The datasets are public: CIFAR-10 and CIFAR-100 \citep{krizhevsky2009cifar}, obtained from the Hugging Face hub; the News Category Dataset \citep{misra2022news}, obtained from the Hugging Face hub (\texttt{heegyu/news-category-dataset}). Pretrained models were ResNet-18 (\texttt{resnet18.a1\_in1k}, timm; \citealp{wightman2019timm}) and the sentence encoder \texttt{all-MiniLM-L6-v2} \citep{reimers2019sentence,wang2020minilm}.
+
+\section*{Competing interests}
+I declare I have no competing interests.
+
+\section*{Authors' contributions (CRediT)}
+[Author: edit to match what you did; this must agree with the Use of AI statement.] N.D.R.: conceptualization, project administration, validation, writing (review and editing).
+
+\clearpage
+\appendix
+\input{sec_appendix}
+
+\end{document}

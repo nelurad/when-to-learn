@@ -1,0 +1,307 @@
+\begin{thebibliography}{41}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Prabhu et~al.(2023)Prabhu, Al~Kader~Hammoud, Dokania, Torr, Lim,
+  Ghanem, and Bibi]{prabhu2023budgeted}
+Ameya Prabhu, Hasan~Abed Al~Kader~Hammoud, Puneet~K. Dokania, Philip H.~S.
+  Torr, Ser-Nam Lim, Bernard Ghanem, and Adel Bibi.
+\newblock Computationally budgeted continual learning: What does matter?
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pages 3698--3707, 2023.
+
+\bibitem[Ghunaim et~al.(2023)Ghunaim, Bibi, Alhamoud, Alfarra,
+  Al~Kader~Hammoud, Prabhu, Torr, and Ghanem]{ghunaim2023realtime}
+Yasir Ghunaim, Adel Bibi, Kumail Alhamoud, Motasem Alfarra, Hasan~Abed
+  Al~Kader~Hammoud, Ameya Prabhu, Philip H.~S. Torr, and Bernard Ghanem.
+\newblock Real-time evaluation in online continual learning: A new hope.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pages 11888--11897, 2023.
+
+\bibitem[Chaudhry et~al.(2019{\natexlab{a}})Chaudhry, Rohrbach, Elhoseiny,
+  Ajanthan, Dokania, Torr, and Ranzato]{chaudhry2019tiny}
+Arslan Chaudhry, Marcus Rohrbach, Mohamed Elhoseiny, Thalaiyasingam Ajanthan,
+  Puneet~K. Dokania, Philip H.~S. Torr, and Marc'Aurelio Ranzato.
+\newblock On tiny episodic memories in continual learning.
+\newblock \emph{arXiv preprint arXiv:1902.10486}, 2019{\natexlab{a}}.
+
+\bibitem[Buzzega et~al.(2020)Buzzega, Boschini, Porrello, Abati, and
+  Calderara]{buzzega2020der}
+Pietro Buzzega, Matteo Boschini, Angelo Porrello, Davide Abati, and Simone
+  Calderara.
+\newblock Dark experience for general continual learning: A strong, simple
+  baseline.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~33, pages 15920--15930, 2020.
+
+\bibitem[Aljundi et~al.(2019{\natexlab{a}})Aljundi, Caccia, Belilovsky, Caccia,
+  Lin, Charlin, and Tuytelaars]{aljundi2019mir}
+Rahaf Aljundi, Lucas Caccia, Eugene Belilovsky, Massimo Caccia, Min Lin,
+  Laurent Charlin, and Tinne Tuytelaars.
+\newblock Online continual learning with maximally interfered retrieval.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~32, 2019{\natexlab{a}}.
+
+\bibitem[Mindermann et~al.(2022)Mindermann, Brauner, Razzak, Sharma, Kirsch,
+  Xu, H{\"o}ltgen, Gomez, Morisot, Farquhar, and
+  Gal]{mindermann2022prioritized}
+S{\"o}ren Mindermann, Jan~M. Brauner, Muhammed~T. Razzak, Mrinank Sharma,
+  Andreas Kirsch, Winnie Xu, Benedikt H{\"o}ltgen, Aidan~N. Gomez, Adrien
+  Morisot, Sebastian Farquhar, and Yarin Gal.
+\newblock Prioritized training on points that are learnable, worth learning,
+  and not yet learnt.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning}, volume 162 of \emph{PMLR}, pages 15630--15649, 2022.
+
+\bibitem[Bliss and L{\o}mo(1973)]{bliss1973ltp}
+Tim V.~P. Bliss and Terje L{\o}mo.
+\newblock Long-lasting potentiation of synaptic transmission in the dentate
+  area of the anaesthetized rabbit following stimulation of the perforant path.
+\newblock \emph{The Journal of Physiology}, 232\penalty0 (2):\penalty0
+  331--356, 1973.
+
+\bibitem[Frey and Morris(1997)]{frey1997tagging}
+Uwe Frey and Richard G.~M. Morris.
+\newblock Synaptic tagging and long-term potentiation.
+\newblock \emph{Nature}, 385\penalty0 (6616):\penalty0 533--536, 1997.
+
+\bibitem[McClelland et~al.(1995)McClelland, McNaughton, and
+  O'Reilly]{mcclelland1995cls}
+James~L. McClelland, Bruce~L. McNaughton, and Randall~C. O'Reilly.
+\newblock Why there are complementary learning systems in the hippocampus and
+  neocortex: Insights from the successes and failures of connectionist models
+  of learning and memory.
+\newblock \emph{Psychological Review}, 102\penalty0 (3):\penalty0 419--457,
+  1995.
+
+\bibitem[Behrens et~al.(2007)Behrens, Woolrich, Walton, and
+  Rushworth]{behrens2007learning}
+Timothy E.~J. Behrens, Mark~W. Woolrich, Mark~E. Walton, and Matthew F.~S.
+  Rushworth.
+\newblock Learning the value of information in an uncertain world.
+\newblock \emph{Nature Neuroscience}, 10\penalty0 (9):\penalty0 1214--1221,
+  2007.
+\newblock \doi{10.1038/nn1954}.
+
+\bibitem[Lieder and Griffiths(2020)]{lieder2020resource}
+Falk Lieder and Thomas~L. Griffiths.
+\newblock Resource-rational analysis: Understanding human cognition as the
+  optimal use of limited computational resources.
+\newblock \emph{Behavioral and Brain Sciences}, 43:\penalty0 e1, 2020.
+\newblock \doi{10.1017/S0140525X1900061X}.
+
+\bibitem[Belledonne et~al.(2026)Belledonne, Butkus, Scholl, and
+  Yildirim]{belledonne2026adaptive}
+Mario Belledonne, Eivinas Butkus, Brian~J. Scholl, and Ilker Yildirim.
+\newblock Adaptive computation as a new mechanism of dynamic human attention.
+\newblock \emph{Psychological Review}, 133\penalty0 (3):\penalty0 534--559,
+  2026.
+\newblock \doi{10.1037/rev0000572}.
+
+\bibitem[Radpour(2027)]{radpour2027bursts}
+Nelu~D. Radpour.
+\newblock Learning in bursts: Temporally sparse plasticity for continual
+  learning.
+\newblock In \emph{AAAI-27 Workshop on Neuro for AI and AI for Neuro},
+  Proceedings of Machine Learning Research, 2027.
+\newblock To appear.
+
+\bibitem[Piaseczny et~al.(2025)Piaseczny, Shisher, Wang, and
+  Brinton]{piaseczny2025rccda}
+Adam Piaseczny, Md~Kamran~Chowdhury Shisher, Shiqiang Wang, and Christopher~G.
+  Brinton.
+\newblock {RCCDA}: Adaptive model updates in the presence of concept drift
+  under a constrained resource budget.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2025.
+
+\bibitem[Chaudhry et~al.(2019{\natexlab{b}})Chaudhry, Ranzato, Rohrbach, and
+  Elhoseiny]{chaudhry2019agem}
+Arslan Chaudhry, Marc'Aurelio Ranzato, Marcus Rohrbach, and Mohamed Elhoseiny.
+\newblock Efficient lifelong learning with {A-GEM}.
+\newblock In \emph{International Conference on Learning Representations},
+  2019{\natexlab{b}}.
+
+\bibitem[Aljundi et~al.(2019{\natexlab{b}})Aljundi, Lin, Goujaud, and
+  Bengio]{aljundi2019gss}
+Rahaf Aljundi, Min Lin, Baptiste Goujaud, and Yoshua Bengio.
+\newblock Gradient based sample selection for online continual learning.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~32, 2019{\natexlab{b}}.
+
+\bibitem[Beytur et~al.(2025)Beytur, de~Veciana, Vikalo, and
+  Chan]{beytur2025optimal}
+Hasan~Burhan Beytur, Gustavo de~Veciana, Haris Vikalo, and Kevin~S. Chan.
+\newblock Optimal resource allocation for {ML} model training and deployment
+  under concept drift.
+\newblock \emph{arXiv preprint arXiv:2512.12816}, 2025.
+
+\bibitem[Regol et~al.(2025)Regol, Schwinn, Sprague, Coates, and
+  Markovich]{regol2025when}
+Florence Regol, Leo Schwinn, Kyle Sprague, Mark Coates, and Thomas Markovich.
+\newblock When to retrain a machine learning model.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267 of \emph{PMLR}, pages 51369--51404, 2025.
+
+\bibitem[Hu et~al.(2020)Hu, Sener, Sha, and Koltun]{hu2020drinking}
+Hexiang Hu, Ozan Sener, Fei Sha, and Vladlen Koltun.
+\newblock Drinking from a firehose: Continual learning with web-scale natural
+  language.
+\newblock \emph{arXiv preprint arXiv:2007.09335}, 2020.
+
+\bibitem[Aljundi et~al.(2019{\natexlab{c}})Aljundi, Kelchtermans, and
+  Tuytelaars]{aljundi2019taskfree}
+Rahaf Aljundi, Klaas Kelchtermans, and Tinne Tuytelaars.
+\newblock Task-free continual learning.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition}, pages 11254--11263, 2019{\natexlab{c}}.
+
+\bibitem[Gama et~al.(2014)Gama, {\v{Z}}liobait{\.e}, Bifet, Pechenizkiy, and
+  Bouchachia]{gama2014survey}
+Jo{\~a}o Gama, Indr{\.e} {\v{Z}}liobait{\.e}, Albert Bifet, Mykola Pechenizkiy,
+  and Abdelhamid Bouchachia.
+\newblock A survey on concept drift adaptation.
+\newblock \emph{ACM Computing Surveys}, 46\penalty0 (4):\penalty0 1--37, 2014.
+\newblock \doi{10.1145/2523813}.
+
+\bibitem[Adams and MacKay(2007)]{adams2007bocpd}
+Ryan~Prescott Adams and David J.~C. MacKay.
+\newblock Bayesian online changepoint detection.
+\newblock \emph{arXiv preprint arXiv:0710.3742}, 2007.
+
+\bibitem[Cesa-Bianchi et~al.(2006)Cesa-Bianchi, Gentile, and
+  Zaniboni]{cesabianchi2006selective}
+Nicol{\`o} Cesa-Bianchi, Claudio Gentile, and Luca Zaniboni.
+\newblock Worst-case analysis of selective sampling for linear classification.
+\newblock \emph{Journal of Machine Learning Research}, 7:\penalty0 1205--1230,
+  2006.
+
+\bibitem[Besbes et~al.(2015)Besbes, Gur, and Zeevi]{besbes2015nonstationary}
+Omar Besbes, Yonatan Gur, and Assaf Zeevi.
+\newblock Non-stationary stochastic optimization.
+\newblock \emph{Operations Research}, 63\penalty0 (5):\penalty0 1227--1244,
+  2015.
+\newblock \doi{10.1287/opre.2015.1408}.
+
+\bibitem[Solowjow and Trimpe(2020)]{solowjow2020event}
+Friedrich Solowjow and Sebastian Trimpe.
+\newblock Event-triggered learning.
+\newblock \emph{Automatica}, 117:\penalty0 109009, 2020.
+\newblock \doi{10.1016/j.automatica.2020.109009}.
+
+\bibitem[Dohare et~al.(2024)Dohare, Hernandez-Garcia, Lan, Rahman, Mahmood, and
+  Sutton]{dohare2024loss}
+Shibhansh Dohare, J.~Fernando Hernandez-Garcia, Qingfeng Lan, Parash Rahman,
+  A.~Rupam Mahmood, and Richard~S. Sutton.
+\newblock Loss of plasticity in deep continual learning.
+\newblock \emph{Nature}, 632:\penalty0 768--774, 2024.
+\newblock \doi{10.1038/s41586-024-07711-7}.
+
+\bibitem[Krizhevsky(2009)]{krizhevsky2009cifar}
+Alex Krizhevsky.
+\newblock Learning multiple layers of features from tiny images.
+\newblock Technical report, University of Toronto, 2009.
+
+\bibitem[He et~al.(2016)He, Zhang, Ren, and Sun]{he2016resnet}
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+\newblock Deep residual learning for image recognition.
+\newblock In \emph{Proceedings of the IEEE Conference on Computer Vision and
+  Pattern Recognition}, pages 770--778, 2016.
+
+\bibitem[Wightman(2019)]{wightman2019timm}
+Ross Wightman.
+\newblock {PyTorch} image models.
+\newblock \url{https://github.com/huggingface/pytorch-image-models}, 2019.
+
+\bibitem[Cai et~al.(2021)Cai, Sener, and Koltun]{cai2021online}
+Zhipeng Cai, Ozan Sener, and Vladlen Koltun.
+\newblock Online continual learning with natural distribution shifts: An
+  empirical study with visual data.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}, pages 8281--8290, 2021.
+
+\bibitem[Holm(1979)]{holm1979simple}
+Sture Holm.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0
+  65--70, 1979.
+
+\bibitem[Al~Kader~Hammoud et~al.(2023)Al~Kader~Hammoud, Prabhu, Lim, Torr,
+  Bibi, and Ghanem]{hammoud2023rapid}
+Hasan~Abed Al~Kader~Hammoud, Ameya Prabhu, Ser-Nam Lim, Philip H.~S. Torr, Adel
+  Bibi, and Bernard Ghanem.
+\newblock Rapid adaptation in online continual learning: Are we evaluating it
+  right?
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on
+  Computer Vision}, pages 18852--18861, 2023.
+
+\bibitem[Misra(2022)]{misra2022news}
+Rishabh Misra.
+\newblock News category dataset.
+\newblock \emph{arXiv preprint arXiv:2209.11429}, 2022.
+
+\bibitem[Nassar et~al.(2010)Nassar, Wilson, Heasly, and
+  Gold]{nassar2010approximately}
+Matthew~R. Nassar, Robert~C. Wilson, Benjamin Heasly, and Joshua~I. Gold.
+\newblock An approximately {B}ayesian delta-rule model explains the dynamics of
+  belief updating in a changing environment.
+\newblock \emph{Journal of Neuroscience}, 30\penalty0 (37):\penalty0
+  12366--12378, 2010.
+\newblock \doi{10.1523/JNEUROSCI.0822-10.2010}.
+
+\bibitem[Yu and Dayan(2005)]{yu2005uncertainty}
+Angela~J. Yu and Peter Dayan.
+\newblock Uncertainty, neuromodulation, and attention.
+\newblock \emph{Neuron}, 46:\penalty0 681--692, 2005.
+\newblock \doi{10.1016/j.neuron.2005.04.026}.
+
+\bibitem[Cepeda et~al.(2006)Cepeda, Pashler, Vul, Wixted, and
+  Rohrer]{cepeda2006distributed}
+Nicholas~J. Cepeda, Harold Pashler, Edward Vul, John~T. Wixted, and Doug
+  Rohrer.
+\newblock Distributed practice in verbal recall tasks: A review and
+  quantitative synthesis.
+\newblock \emph{Psychological Bulletin}, 132\penalty0 (3):\penalty0 354--380,
+  2006.
+\newblock \doi{10.1037/0033-2909.132.3.354}.
+
+\bibitem[Bittner et~al.(2017)Bittner, Milstein, Grienberger, Romani, and
+  Magee]{bittner2017behavioral}
+Katie~C. Bittner, Aaron~D. Milstein, Christine Grienberger, Sandro Romani, and
+  Jeffrey~C. Magee.
+\newblock Behavioral time scale synaptic plasticity underlies {CA1} place
+  fields.
+\newblock \emph{Science}, 357\penalty0 (6355):\penalty0 1033--1036, 2017.
+\newblock \doi{10.1126/science.aan3846}.
+
+\bibitem[Tadros et~al.(2022)Tadros, Krishnan, Ramyaa, and
+  Bazhenov]{tadros2022sleep}
+Timothy Tadros, Giri~P. Krishnan, Ramyaa Ramyaa, and Maxim Bazhenov.
+\newblock Sleep-like unsupervised replay reduces catastrophic forgetting in
+  artificial neural networks.
+\newblock \emph{Nature Communications}, 13:\penalty0 7742, 2022.
+
+\bibitem[Kubo et~al.(2025)Kubo, Delanois, and Bazhenov]{kubo2025sleep}
+Yoshimasa Kubo, Jean~Erik Delanois, and Maxim Bazhenov.
+\newblock Toward lifelong learning in equilibrium propagation: Sleep-like and
+  awake rehearsal for enhanced stability.
+\newblock \emph{arXiv preprint arXiv:2508.14081}, 2025.
+
+\bibitem[Reimers and Gurevych(2019)]{reimers2019sentence}
+Nils Reimers and Iryna Gurevych.
+\newblock {Sentence-BERT}: Sentence embeddings using {Siamese} {BERT}-networks.
+\newblock In \emph{Proceedings of the 2019 Conference on Empirical Methods in
+  Natural Language Processing and the 9th International Joint Conference on
+  Natural Language Processing}, pages 3982--3992, 2019.
+\newblock \doi{10.18653/v1/D19-1410}.
+
+\bibitem[Wang et~al.(2020)Wang, Wei, Dong, Bao, Yang, and Zhou]{wang2020minilm}
+Wenhui Wang, Furu Wei, Li~Dong, Hangbo Bao, Nan Yang, and Ming Zhou.
+\newblock {MiniLM}: Deep self-attention distillation for task-agnostic
+  compression of pre-trained transformers.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~33, 2020.
+
+\end{thebibliography}

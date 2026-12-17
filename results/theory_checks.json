@@ -1,0 +1,1 @@
+{"lemma": "J = (D - q) * sum_k a^k g_k + q * (0.5 g'Kg + P/2), with d_0 = D, d_{t+1} = a^{n_t} d_t + q, J = sum_{t=0}^{P-1} d_t", "lemma_max_rel_error": 6.704269635871484e-15}

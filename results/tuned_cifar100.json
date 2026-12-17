@@ -1,0 +1,158 @@
+{
+ "cifar100|er|0.02": {
+  "lr": 0.1,
+  "ctrl": {
+   "thr": 0.5,
+   "bank_steps": 8000,
+   "val_anytime": 0.4758714821603563,
+   "spend": 1.0
+  },
+  "bayes": {
+   "kappa": 10.0,
+   "pthr": 0.5,
+   "val_anytime": 0.4708210037814246,
+   "spend": 1.0
+  },
+  "rccda": {
+   "V": 100.0,
+   "Kd": 1.0,
+   "val_anytime": 0.4795590348817684,
+   "spend": 1.0
+  },
+  "lrboost": {
+   "boost": 2.0,
+   "val_anytime": 0.46210780960542186,
+   "spend": 1.0
+  }
+ },
+ "cifar100|er|0.05": {
+  "lr": 0.03,
+  "ctrl": {
+   "thr": 0.5,
+   "bank_steps": 8000,
+   "val_anytime": 0.4881523889523966,
+   "spend": 1.0
+  },
+  "bayes": {
+   "kappa": 3.0,
+   "pthr": 0.5,
+   "val_anytime": 0.4903939964594664,
+   "spend": 1.0
+  },
+  "rccda": {
+   "V": 100.0,
+   "Kd": 0.0,
+   "val_anytime": 0.4902647020640196,
+   "spend": 1.0
+  },
+  "lrboost": {
+   "boost": 2.0,
+   "val_anytime": 0.4829209312244698,
+   "spend": 1.0
+  }
+ },
+ "cifar100|er|0.1": {
+  "lr": 0.03,
+  "ctrl": {
+   "thr": 0.5,
+   "bank_steps": 8000,
+   "val_anytime": 0.49181734621524814,
+   "spend": 1.0
+  },
+  "bayes": {
+   "kappa": 3.0,
+   "pthr": 0.5,
+   "val_anytime": 0.4943373017840915,
+   "spend": 1.0
+  },
+  "rccda": {
+   "V": 1000.0,
+   "Kd": 0.0,
+   "val_anytime": 0.49032955611193624,
+   "spend": 1.0
+  },
+  "lrboost": {
+   "boost": 2.0,
+   "val_anytime": 0.4906243274609248,
+   "spend": 1.0
+  }
+ },
+ "cifar100|derpp|0.02": {
+  "lr": 0.1,
+  "ctrl": {
+   "thr": 2.0,
+   "bank_steps": 8000,
+   "val_anytime": 0.5026760090280462,
+   "spend": 1.0
+  },
+  "bayes": {
+   "kappa": 30.0,
+   "pthr": 0.9,
+   "val_anytime": 0.5053904855692828,
+   "spend": 1.0
+  },
+  "rccda": {
+   "V": 100.0,
+   "Kd": 0.0,
+   "val_anytime": 0.5108754111660851,
+   "spend": 1.0
+  },
+  "lrboost": {
+   "boost": 2.0,
+   "val_anytime": 0.49595788430284576,
+   "spend": 1.0
+  }
+ },
+ "cifar100|derpp|0.05": {
+  "lr": 0.03,
+  "ctrl": {
+   "thr": 2.0,
+   "bank_steps": 2000,
+   "val_anytime": 0.5144544508722093,
+   "spend": 1.0
+  },
+  "bayes": {
+   "kappa": 3.0,
+   "pthr": 0.9,
+   "val_anytime": 0.5155273744353541,
+   "spend": 1.0
+  },
+  "rccda": {
+   "V": 100.0,
+   "Kd": 1.0,
+   "val_anytime": 0.5189753927566387,
+   "spend": 1.0
+  },
+  "lrboost": {
+   "boost": 4.0,
+   "val_anytime": 0.5169604237432833,
+   "spend": 1.0
+  }
+ },
+ "cifar100|derpp|0.1": {
+  "lr": 0.03,
+  "ctrl": {
+   "thr": 5.0,
+   "bank_steps": 2000,
+   "val_anytime": 0.5220633100580285,
+   "spend": 1.0
+  },
+  "bayes": {
+   "kappa": 10.0,
+   "pthr": 0.9,
+   "val_anytime": 0.5262475786385713,
+   "spend": 1.0
+  },
+  "rccda": {
+   "V": 1000.0,
+   "Kd": 0.0,
+   "val_anytime": 0.5245547873002512,
+   "spend": 1.0
+  },
+  "lrboost": {
+   "boost": 2.0,
+   "val_anytime": 0.524793870360763,
+   "spend": 1.0
+  }
+ }
+}

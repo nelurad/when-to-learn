@@ -1,0 +1,138 @@
+\section{Theory}
+\label{sec:theory}
+Proofs are in Appendix~\ref{app:proofs}.
+
+\paragraph{One period of change.}
+Consider one period of $P$ steps that begins with a change. Right after the change the
+excess loss is $d_0 = D + q$: a jump of size $D \ge 0$ on top of one step of drift
+$q \ge 0$. The learner has $b$ updates to spend in the period. Each update multiplies the
+excess loss by $a = 1-\gamma$, and between updates the excess loss grows by $q$ per step,
+so $d_{t+1} = a^{n_t} d_t + q$, and the cost of the period is $J = \sum_{t=0}^{P-1} d_t$.
+Several updates may fall on the same step. Let $g_0, g_1, \dots, g_b \ge 0$ be the lengths
+of the stretches of steps on which $0, 1, \dots, b$ updates have been made, so that
+$\sum_k g_k = P$; $g_0$ is the wait before the first update, $g_b$ the time after the last.
+The loss $d_0$ is paid before any update can act, so a schedule must have $g_0 \ge 1$. We
+first solve the problem without this constraint; Appendix~\ref{app:shift} restores it, and the propositions still apply.
+
+\begin{lemma}[The cost in terms of gaps]
+\label{lem:gaps}
+Let $K$ be the $(b+1)\times(b+1)$ matrix with $K_{ij} = a^{|i-j|}$ and $w_k = a^k$. Then
+\[
+J(g) \;=\; D\, w^\top g \;+\; \tfrac{q}{2}\, g^\top K g \;+\; \tfrac{qP}{2}.
+\]
+\end{lemma}
+
+
+$K$ is a Kac--Murdock--Szeg\H{o} matrix, which is positive definite for $0<a<1$, so $J$ is
+strictly convex and the best schedule is unique. Its inverse is tridiagonal,
+\[
+K^{-1} = \frac{1}{1-a^2}
+\begin{pmatrix}
+1 & -a & & \\
+-a & 1+a^2 & \ddots & \\
+& \ddots & \ddots & -a\\
+& & -a & 1
+\end{pmatrix},
+\]
+so $K^{-1}\mathbf 1$ has entries $\tfrac{1}{1+a}$ at the two ends and $\tfrac{1-a}{1+a}$
+inside, and $K^{-1}w = e_0$, the first unit vector. These two facts give all three results.
+
+\begin{proposition}[After an abrupt change, burst]
+\label{prop:burst}
+With no drift ($q=0$), the best schedule spends every update at the change.
+\end{proposition}
+
+
+The intuition is that an update spent early keeps paying off at every later step, because the
+loss it removes would otherwise have been paid again on each step until the next update. For a
+fixed per-update gain $\gamma$, this benefit comes only from when updates happen, not from what
+they contain. Front-loading after sudden change also appears in a more general model of concept
+change in \citet{beytur2025optimal}. The next two results show where the argument stops holding,
+namely when the loss is driven upward between updates rather than by a single jump.
+
+\begin{proposition}[Under drift, space updates evenly]
+\label{prop:uniform}
+With no jump ($D=0$) and drift $q>0$, the best gaps are
+\[
+g_0 = g_b = \frac{P}{2+(b-1)\gamma},
+\qquad
+g_1 = \dots = g_{b-1} = \frac{\gamma P}{2+(b-1)\gamma}.
+\]
+\end{proposition}
+
+
+Updates are evenly spaced inside the period. The two end gaps are longer by a factor
+$1/\gamma$: waiting at the start costs little because the loss is still small, and drift
+after the last update has fewer steps left to cost anything. A search over all schedules
+with three updates in 40 steps finds the same gaps up to rounding.
+
+\begin{proposition}[When both happen, a burst and then a floor]
+\label{prop:mixed}
+With $D>0$ and $q>0$, let $m^\star$ be the smallest $m \in \{0,\dots,b-1\}$ with
+\[
+D\,(1-\gamma)^m\,\bigl(1+(b-m-1)\gamma\bigr) \;\le\; qP ,
+\]
+or $m^\star = b$ if there is none. The best schedule spends $m^\star$ updates at the change
+and spaces the other $b-m^\star$ evenly, with gap $\gamma\mu/(q(2-\gamma))$ between them,
+where $\mu = (2-\gamma)(qP + D a^{m^\star})/(2+(b-m^\star-1)\gamma)$. The final gap is
+$1/\gamma$ times longer than the others, and the gap that follows the burst is shorter than
+the final gap by $D a^{m^\star}/q$.
+The burst $m^\star$ grows with $D/(qP)$; it is $b$ as $q \to 0$ (Proposition~\ref{prop:burst})
+and $0$ when $D \le qP/(1+(b-1)\gamma)$, which includes Proposition~\ref{prop:uniform}.
+\end{proposition}
+
+
+The structure is the one a learner facing both kinds of change would want (Figure~\ref{fig:theory}): a burst that
+removes the jump quickly, then a steady floor that holds off drift. The formula matches a
+numerical solution of the quadratic program in every case we tried (for example, with
+$b=50$ updates in $P=500$ steps, $\gamma=0.1$ and $q=0.01$, the burst is 2, 20 and 37 updates
+for $D = 1, 10, 100$), and an exhaustive search over integer schedules agrees within one
+update.
+
+\paragraph{What adaptation costs.}
+The model so far scores only the loss on the current data, and so it counts only the benefit of
+an update and none of its cost. In a class-incremental stream, however, an update on new data
+also interferes with what was learned before, and a full account of timing has to say how that
+interference depends on when updates are spent. We take the simplest version of this cost, a
+constant increase in the loss on old data for every update, which is enough to show how timing and
+interference interact.
+
+\begin{proposition}[Timing moves interference in time, not in size]
+\label{prop:interference}
+Suppose each update also raises the loss on earlier tasks by $\delta \ge 0$ for the rest of the
+period. Then the loss on earlier tasks at the end of the period is $b\delta$ for every schedule,
+while its sum over the period is $\delta \sum_k k\, g_k$, which is smallest when updates come as
+late as possible.
+\end{proposition}
+
+
+Adaptation favors updating early (Proposition~\ref{prop:burst}); retention, averaged over time,
+favors updating late; and the final state is the same either way. Minimizing
+$J + \lambda\,\delta\sum_k k g_k$ for a weight $\lambda \ge 0$ on retention adds an increasing
+linear term to the same quadratic program, and its solution moves along a trade-off between the
+two: with $b=50$, $P=500$, $\gamma=0.1$, $D=10$ and $q=0.01$, the best burst is 20 updates at
+$\lambda\delta=0$, 17 at $0.03$ and 12 at $0.1$. A burst after a change should therefore raise
+accuracy on new classes, lower the time-averaged accuracy on old classes, and leave final
+accuracy unchanged. We derived this proposition after seeing the first CIFAR-10 results, to
+explain them, so the experiments below are consistent with it rather than a test of it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_theory.png}
+\caption{Optimal schedules of the contraction model, from Propositions~\ref{prop:burst}--\ref{prop:mixed} ($P=500$ steps, $b=50$ updates). \textbf{A}: With change and no drift, every update is spent at the change; with drift alone, updates are evenly spaced with longer end gaps; with both, a burst is followed by a floor ($\gamma=0.1$, $D=10$, $q=0.01$). \textbf{B}: The best burst grows with the size of the change relative to the drift accumulated over a period, and is zero below a threshold; a smaller per-update gain $\gamma$ calls for a larger burst when change dominates.}
+\label{fig:theory}
+\end{figure}
+
+\paragraph{Timing and content.}\label{cor:selection}
+What an update contains acts on $\gamma$. A better content rule (larger $\gamma$) lowers the
+cost of every schedule and changes the size of the best burst, but for any fixed $\gamma$ the
+form of the best schedule (a burst at a change, a floor under drift) is the same, and the gain
+from moving updates in time remains. Timing and content are therefore two levers that should
+be chosen together rather than one replacing the other.
+
+\paragraph{Predictions.}
+Together, these results make three predictions that we test in neural networks, each with the
+budget and the content of updates held fixed. (P1) After abrupt changes, bursting beats evenly
+spaced updates in adapting to the new data. (P2) When changes are gradual, a burst placed at the
+nominal change loses this advantage. (P3) Changing the content rule does not remove the timing gain,
+because in the model content acts on the gain of each update while timing acts on when that gain is collected.

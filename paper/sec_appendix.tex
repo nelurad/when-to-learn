@@ -1,0 +1,88 @@
+\input{sec_proofs}
+
+\section{Restoring the first step}
+\label{app:shift}\label{rem:shift}
+If the gaps above give $g_0 \ge 1$, the constraint is slack and they are optimal. Otherwise
+$g_0 = 1$ at the optimum, and fixing it adds $q a^k$ to the linear coefficient of each $g_k$,
+$k\ge1$. The rest of the period is then the same problem with jump $a(D+q)$, $P-1$ steps and
+$b-1$ further updates, so Propositions~\ref{prop:burst}--\ref{prop:mixed} apply to it
+unchanged: the burst starts on the first step after the change. (A numerical solution of the
+constrained problem agrees with this to five digits in every case we tried.)
+
+\section{Experimental details}
+\label{app:tuning}
+
+\paragraph{Data and features.}
+CIFAR-10 and CIFAR-100 come from the Hugging Face hub. For the main learner, each image is upsampled to $96\times96$ and passed once through an ImageNet-pretrained ResNet-18 (\texttt{resnet18.a1\_in1k} in timm); the 512-dimensional pooled features are standardized with training-split statistics and stored. The head is $512\to256\to C$ with a ReLU. The from-scratch CNN has three $3\times3$ convolutional layers (32, 64 and 64 channels, ReLU, max pooling after the first two, global average pooling) and a linear readout, and sees standardized $32\times32$ images. The last 10\% of the training split (a fixed permutation) is the validation set; the stream uses the other 45{,}000 images once.
+
+\paragraph{Schedules.}
+The oracle's burst window is the first 5\% of each task (450 steps on CIFAR-10, 225 on CIFAR-100), and its burst updates are spread evenly over that window. The learning-rate boost multiplies the step size by a tuned factor in the same windows. Both controllers use $\beta=0.5$, a fast average with decay 0.9 and a slow average with decay 0.995; the bank's capacity is $\beta\rho$ times the tuned number of bank steps. The Bayesian trigger's hazard is one over the task length, and its change state decays back toward the stable state with probability 0.02 per step. RCCDA averages the incoming loss over the last 20 samples, uses $K_p=1$, and its tuned settings must spend at least 90\% of the budget on validation streams.
+
+\paragraph{Tuning.}
+Learning rates were chosen from $\{0.01, 0.03, 0.1\}$ on evenly spaced updates; then, at that rate, the load trigger from $\theta\in\{0.5,2,5\}$ and bank steps $\in\{2000,8000\}$, the Bayesian trigger from $\kappa\in\{3,10,30\}$ and threshold $\in\{0.5,0.9\}$, RCCDA from $V\in\{1,10,100,1000\}$ and $K_d\in\{0,1\}$, and the boost from $\{2,4,8\}$, each by mean anytime accuracy over validation seeds 100 to 102 on abrupt streams (smaller grids for the CNN, whose runs each take over a minute on CPU). Table~\ref{tab:tuning} lists the chosen settings. For the CNN, test runs use seeds 0 to 5 and evaluate anytime accuracy on a fixed set of 5{,}000 test images every 3{,}000 steps.
+
+\begin{table*}[h]
+\centering\small
+\caption{Settings chosen on validation streams.}
+\label{tab:tuning}
+\input{tab_tuning}
+\end{table*}
+
+\paragraph{Compute.}
+All runs used two CPU cores. A run takes about 8 seconds for the feature learner and about 75 seconds for the CNN.
+
+\section{Full results}
+\label{app:full}
+
+\input{tab_full}
+
+\clearpage
+\section{Natural drift: news headlines}
+\label{app:news}
+
+\paragraph{Stream.}
+The News Category Dataset \citep{misra2022news} lists HuffPost articles with their date and one of 42 categories. We encode ``headline. short description'' once with a frozen sentence encoder (\texttt{all-MiniLM-L6-v2}, mean pooling, 384 dimensions; \citealp{reimers2019sentence,wang2020minilm}) and standardize with 2012--2013 statistics. Articles from 2012--2013 form the tuning stream and those from 2014--2017 the test stream; within a day, order is shuffled by the seed. A fixed 10\% of each month is held out. The learner, ER content, buffer and update rule are those of the CIFAR experiments, with a $384\to256\to C$ head.
+
+\paragraph{Measure and schedules.}
+At the start of each month we score the current model on that month's held-out headlines and average over months; this near-future accuracy was fixed as the primary measure before any test run, with online accuracy secondary. With no task boundaries, the hindsight oracle bursts after the start of the eight months whose category distribution differs most from the month before (Jensen--Shannon divergence on the stream itself: \NewsShiftMonths{} in the test stream), over a window of 5\% of the mean gap between them, again with half its budget spent evenly; the boost uses the same windows, and the Bayesian trigger's hazard is one over that gap. Tuning followed Appendix~\ref{app:tuning} with two validation seeds and near-future accuracy as the criterion. Every schedule spent its full budget.
+
+\paragraph{Results.}
+Table~\ref{tab:news} gives every paired difference. Figure~\ref{fig:news} shows why the oracle loses: its next-month accuracy changed by $\NewsOrcShiftTwo$ and $\NewsOrcShiftFive$ points in the shift months themselves (scored before the burst), changed by $\NewsOrcAfterTwo$ and $\NewsOrcAfterFive$ in the month after (four months; clearly above zero only at 2\%), and by $\NewsOrcRestTwo$ and $\NewsOrcRestFive$ in the remaining months after the first six, at 2\% and 5\% budgets. The largest shift, in spring 2014, is the only one that resembles a task switch.
+
+\begin{center}\small\makeatletter\def\@captype{table}\makeatother
+\caption{News stream: paired difference from evenly spaced updates (points; mean over \NewsSeeds{} seeds; the first row gives the evenly spaced schedule's own accuracy). $^{*}$ Holm-corrected $p<.05$ within each budget and measure. The last row compares the oracle with the boost.}
+\label{tab:news}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Near-future} & \multicolumn{2}{c}{Online} \\
+Schedule & 2\% & 5\% & 2\% & 5\% \\
+\midrule
+Even (\%) & \NewsNfTwoUni & \NewsNfFiveUni & \NewsOnlTwoUni & \NewsOnlFiveUni \\
+Random & $\NewsNfTwoRand$ & $\NewsNfFiveRand$$^{*}$ & $\NewsOnlTwoRand$$^{*}$ & $\NewsOnlFiveRand$$^{*}$ \\
+Oracle & $\NewsNfTwoOrc$$^{*}$ & $\NewsNfFiveOrc$$^{*}$ & $\NewsOnlTwoOrc$$^{*}$ & $\NewsOnlFiveOrc$$^{*}$ \\
+LR boost & $\NewsNfTwoBoost$ & $\NewsNfFiveBoost$ & $\NewsOnlTwoBoost$$^{*}$ & $\NewsOnlFiveBoost$$^{*}$ \\
+Load ctrl & $\NewsNfTwoCtrl$$^{*}$ & $\NewsNfFiveCtrl$$^{*}$ & $\NewsOnlTwoCtrl$$^{*}$ & $\NewsOnlFiveCtrl$$^{*}$ \\
+Bayesian & $\NewsNfTwoBayes$$^{*}$ & $\NewsNfFiveBayes$ & $\NewsOnlTwoBayes$$^{*}$ & $\NewsOnlFiveBayes$$^{*}$ \\
+RCCDA & $\NewsNfTwoRccda$$^{*}$ & $\NewsNfFiveRccda$$^{*}$ & $\NewsOnlTwoRccda$$^{*}$ & $\NewsOnlFiveRccda$$^{*}$ \\
+\midrule
+Oracle $-$ boost & $\NewsNfTwoOrcVsBoost$$^{*}$ & $\NewsNfFiveOrcVsBoost$$^{*}$ & $\NewsOnlTwoOrcVsBoost$$^{*}$ & $\NewsOnlFiveOrcVsBoost$$^{*}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig5_news.png}
+\caption{News headlines, 2014--2017, 5\% budget. (a) Change in the category mix from the previous month; dotted, the median divergence between two random halves of one month; orange, the months the hindsight oracle bursts in. (b) Oracle minus evenly spaced updates in accuracy on each month's held-out headlines, scored at the month's start; mean and standard error over 10 seeds. Orange bars are the oracle's burst months, scored before the burst.}
+\label{fig:news}
+\end{figure*}
+
+\section{The Proposition-3 controller}
+\label{app:theoryctrl}
+The controller keeps exponential averages of the incoming loss with decays 0.98 and 0.998 and computes $e$ as their ratio minus one. It sets $\gamma=0.05$ in the condition of Proposition~\ref{prop:mixed}, $b = \rho P$, and a bank of capacity $b$; the saved share starts at one half, moves 30\% of the way toward $m^\star/b$ after each detection, and shrinks by a factor $1-1/P$ on each step at which the bank would overflow. No detection is allowed within $P/2$ steps of the start or of the previous detection. Over the last (bank$/\rho$) steps it spends the bank at an extra rate $\rho$, so every run spent its whole budget. The grid was $\theta\in\{1,2,3\}$, $k_q\in\{0.5,2,8\}$ and $P\in\{2000,8000\}$ steps, chosen after inspecting the loss ratio on validation seed 100 (peaks of 3.5 to 5.7 after CIFAR switches; 99th percentile of 1.2 to 1.4 elsewhere on CIFAR and 1.8 on news). Settings were chosen by mean anytime accuracy over validation seeds 100 to 102 for CIFAR, as for every other schedule, and by near-future accuracy over seeds 100 and 101 for news, among settings that spent at least 98\% of the budget. A first version without the end-of-stream spending left up to 9\% of the budget unspent on validation streams; we replaced it before any test run.
+
+\section{The oracle's split}
+\label{app:split}
+The oracle spends half its budget evenly and half in bursts over the first 5\% of each task. On CIFAR-10 and CIFAR-100 (frozen features, ER, 5\% budget, abrupt switches, test seeds 0 to 9) we also ran bursts of a quarter and three quarters of the budget with a 5\% window, and windows of 2.5\% and 10\% with half the budget. Against evenly spaced updates, online accuracy rose by \SplitTenOnlLo{} to \SplitTenOnlHi{} points on CIFAR-10 and \SplitHundOnlLo{} to \SplitHundOnlHi{} on CIFAR-100, and test accuracy on current classes by \SplitTenNewLo{} to \SplitTenNewHi{} and \SplitHundNewLo{} to \SplitHundNewHi{} points (Holm-corrected within each dataset and measure: \SplitTenAllSig{} significant on CIFAR-10, \SplitHundAllSig{} on CIFAR-100). Accuracy on earlier classes was lower than with evenly spaced updates in every variant. The released code reports every variant.
+

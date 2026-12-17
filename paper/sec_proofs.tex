@@ -1,0 +1,49 @@
+\section{Proofs}
+\label{app:proofs}
+
+\begin{proof}[Proof of Lemma~\ref{lem:gaps}]
+On the $g_k$ steps of stretch $k$, the jump has been multiplied by $a^k$, which gives the
+first term. Drift added at one step is multiplied by $a$ once for each update made before a
+later step; summing over all pairs of steps, a pair inside stretch $k$ contributes $q$ and a
+pair spanning stretches $j<k$ contributes $q\,a^{k-j}$. Counting the pairs gives
+$\tfrac{q}{2}\sum_k g_k(g_k+1) + q\sum_{j<k} g_j g_k a^{k-j}$, which equals the last two
+terms. (A check on 300 random schedules agrees to $10^{-14}$.)
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:burst}]
+With $q=0$, $J = D\, w^\top g$, and $w_k = a^k$ falls with $k$, so all of the period belongs
+in the last stretch: $g_b = P$ and the other gaps are zero.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:uniform}]
+Minimizing $\tfrac{q}{2} g^\top K g$ subject to $\mathbf 1^\top g = P$ gives
+$g \propto K^{-1}\mathbf 1$, which is positive, so the constraints $g\ge 0$ are inactive and
+the stationary point is the unique minimum. Normalizing the entries of $K^{-1}\mathbf 1$ to
+sum to $P$ gives the stated gaps.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:mixed}]
+The problem is a strictly convex quadratic program, so a point that satisfies the
+Karush--Kuhn--Tucker conditions is the unique minimum. Set $g_k = 0$ for $k<m^\star$ and solve
+the stationarity conditions $D a^k + q(Kg)_k = \mu$ on the remaining $n = b-m^\star+1$ gaps.
+Because $K^{-1}w$ is a unit vector, the jump moves only the first remaining gap:
+$g = \bigl(\mu K_n^{-1}\mathbf 1 - D a^{m^\star} e_0\bigr)/q$, with $\mu$ set by
+$\mathbf 1^\top g = P$. That first gap is nonnegative exactly when the inequality defining
+$m^\star$ holds. For $k<m^\star$, all of $g$'s weight lies beyond $k$, so
+$(Kg)_k = a^{m^\star-k}(Kg)_{m^\star}$, and the KKT multiplier is
+\[
+\nu_k = D a^k + q(Kg)_k - \mu = \bigl(1-a^{m^\star-k}\bigr)\bigl(D a^k(1+a^{m^\star-k}) - \mu\bigr).
+\]
+The factor $a^k + a^{m^\star}$ falls with $k$, so $\nu_k \ge 0$ for all $k<m^\star$ as soon
+as it holds at $k = m^\star-1$, which reduces to
+$D a^{m^\star-1}\bigl(1+(b-m^\star)\gamma\bigr) \ge qP$: the condition that fails at
+$m^\star-1$ by the minimality of $m^\star$. Finally,
+$a^m\bigl(1+(b-m-1)\gamma\bigr)$ falls with $m$, so $m^\star$ rises with $D/(qP)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:interference}]
+After $k$ updates the extra loss on earlier tasks is $k\delta$, and the learner spends $g_k$
+steps there; summing gives $\delta\sum_k k g_k$, and at the end all $b$ updates have been made.
+The weights $k$ rise with $k$, so the sum is smallest with all of the period in the first
+stretch. (A check on 300 random schedules agrees to $10^{-13}$.)
+\end{proof}
